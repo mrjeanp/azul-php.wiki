@@ -63,31 +63,17 @@ Las especificaciones con las cuales debe ser remitido el archivo CSR correspondi
 ## Integración
 Este documento solo usa la integración con JSON. Para más información, consulta el PDF original de AZUL.
 
-#### Producción
-* **SOAP**: https://pagos.azul.com.do/webservices/SOAP/Default.aspx
-* **HTTP**: https://pagos.azul.com.do/webservices/HTTP/Default.aspx
-* **JSON**: https://pagos.azul.com.do/webservices/JSON/Default.aspx
+| Pruebas | Producción | Alternativa |
+| ------- | ---------  | ---- |
+| https://pruebas.azul.com.do/webservices/JSON/Default.aspx | https://pagos.azul.com.do/webservices/JSON/Default.aspx | https://contpagos.azul.com.do/webservices/JSON/Default.aspx |
 
-#### Sitio Alterno
-* **SOAP**: https://contpagos.azul.com.do/webservices/SOAP/Default.aspx
-* **HTTP**: https://contpagos.azul.com.do/webservices/HTTP/Default.aspx
-* **JSON**: https://contpagos.azul.com.do/webservices/JSON/Default.aspx
+Debes aplicar el header `Content-Type: application/json` al momento de hacer la llamada.
 
-#### Pruebas
-* **SOAP**: https://pruebas.azul.com.do/webservices/SOAP/Default.aspx
-* **HTTP**: https://pruebas.azul.com.do/webservices/HTTP/Default.aspx
-* **JSON**: https://pruebas.azul.com.do/webservices/JSON/Default.aspx
-
-Debes aplicar el Content-Type de la llamada según el tipo que vayas a utilizar: 
-* **SOAP:** `text/xml` 
-* **JSON:** `application/json` 
-* **HTTP Forms:** `application/x-www-form-urlencoded`
-
-**Nota:** El desarrollo debe estar preparado para intentar por la URI del sitio alterno en caso de fallo de la URL principal.
+**Nota:** El desarrollo debe estar preparado para intentar por la URI alternativa en caso de fallar la URL principal.
 
 ### Autentificación
 
-Los 3 tipos de servicios requieren ser provistos de dos valores de autenticación, los cuales serán entregados por AZUL durante el proceso de afiliación al servicio, el funcionamiento es similar al de un usuario/password. Debes incluir estos valores en los headers como `Auth1` y `Auth2` respectivamente.
+Cada llamada requiere de dos valores de autenticación `Auth1` y `Auth2`, los cuales serán entregados por AZUL durante el proceso de afiliación al servicio, el funcionamiento es similar al de un usuario/password. Debes incluir estos valores en los headers de la siguiente manera:
 
 ```
 POST /webservices/JSON/Default.aspx

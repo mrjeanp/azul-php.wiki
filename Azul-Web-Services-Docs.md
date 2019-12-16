@@ -2,30 +2,11 @@
 
 Webservices AZUL permite procesar transacciones con tarjetas VISA, MasterCard, American Express, Discover y Diners. La implementación de estos webservices es totalmente independiente de la plataforma tecnológica que tu empresa haya utiflzado en sus sistemas. El comercio afiliado puede desarrollar una aplicación en cualquier lenguaje de programación que soporte integración con webservices (ASP, .NET, PHP. Java, etc.). Es decir. que sin importar el tipo de servidores donde corro lo aplicación de tu empresa o el lenguaje de programación o las tecnologías que se utilizaron para desarrollar. los sistemas pueden ser integrados a la plataforma de pagos de AZUL a través del consumo de los Webservicz AZUL. Los AZUL están publicados en formato JSON, HTTPS Post Form y SOAP para la integración de tus aplicaciones con nuestra plataforma de pagos. Lo elección del formato a implementar depende del afiliado.
 
-Los Webservices AZUL están publicados en formato JSON, HTTPS Post Form y SOAP para la integración de tus aplicaciones con la plataforma de pagos. La elección del formato a implementar depende del afiliado.
-
-### Produccion
-* **SOAP**: https://pagos.azul.com.do/webservices/SOAP/Default.aspx
-* **HTTP**: https://pagos.azul.com.do/webservices/HTTP/Default.aspx
-* **JSON**: https://pagos.azul.com.do/webservices/JSON/Default.aspx
-
-### Sitio Alterno
-* **SOAP**: https://contpagos.azul.com.do/webservices/SOAP/Default.aspx
-* **HTTP**: https://contpagos.azul.com.do/webservices/HTTP/Default.aspx
-* **JSON**: https://contpagos.azul.com.do/webservices/JSON/Default.aspx
-
-### Pruebas
-* **SOAP**: https://pruebas.azul.com.do/webservices/SOAP/Default.aspx
-* **HTTP**: https://pruebas.azul.com.do/webservices/HTTP/Default.aspx
-* **JSON**: https://pruebas.azul.com.do/webservices/JSON/Default.aspx
-
-**Nota:** El desarrollo debe estar preparado para intentar por la URI del sitio alterno en caso de fallo de la URL principal.
-
 **Nota:** Para brindar la seguridad necesaria en la captura y envío de los datos hacia AZUL, el comercio deberá tener un tipo de autentificación para el formulario de tarjetas e implementar la conexión TLS 1.2.
 
 ***
 
-Antes de empezar el proceso de integración/implementación, se debe establecer Una comunicación segura y confiable entre el site del afiliado y el site de la plataforma de pagos de AZUL; para lo cual debe de elegirse entre:
+Antes de empezar el proceso de integración/implementación, se debe establecer Una comunicación segura entre el site del afiliado y el site de la plataforma de pagos de AZUL; para lo cual debe de elegirse entre:
 
 * VPN Site-to-Site.
 * Autenticación Mutua con Certificados Digitales emitidos localmente por AZUL.
@@ -38,9 +19,11 @@ Para la implementación de una comunicación segura con autenticación mutua, el
 
 
 Para obtener el certificado digital primero debes generar un archivo CSR (Certificate Signing Request) y su llave (Key) de 4096 bits:
+
 ```
 $ openssl req -new -newkey rsa:4096 -nodes -keyout your_domain.key -out your_domain.csr
 ```
+Envía este archivo CSR a tu representante de AZUL, este te enviará el certificado digital que usarás para hacer llamadas a HTTP a Webservices junto con el archivo .key que creaste.
 
 Las especificaciones con las cuales debe ser remitido el archivo CSR correspondiente son las siguientes:
 
@@ -55,7 +38,6 @@ Las especificaciones con las cuales debe ser remitido el archivo CSR correspondi
 | State or Province\*\*      | Santo Domingo               |
 | Locality Name\*\*          | Distrito Nacional           |
 | Level Encryption\*\*       | 4096 bits                   | 
-
 
 ### Pruebas
 
@@ -78,3 +60,27 @@ Las especificaciones con las cuales debe ser remitido el archivo CSR correspondi
 * Los datos de pruebas y de producción nunca van a ser similares 
 * Los factores de autenticación de prueba y producción nunca van a ser Ios mismos 
 * Las URL de pruebas y Ias de producción no son las mismas
+
+## Integración
+
+### Producción
+* **SOAP**: https://pagos.azul.com.do/webservices/SOAP/Default.aspx
+* **HTTP**: https://pagos.azul.com.do/webservices/HTTP/Default.aspx
+* **JSON**: https://pagos.azul.com.do/webservices/JSON/Default.aspx
+
+### Sitio Alterno
+* **SOAP**: https://contpagos.azul.com.do/webservices/SOAP/Default.aspx
+* **HTTP**: https://contpagos.azul.com.do/webservices/HTTP/Default.aspx
+* **JSON**: https://contpagos.azul.com.do/webservices/JSON/Default.aspx
+
+### Pruebas
+* **SOAP**: https://pruebas.azul.com.do/webservices/SOAP/Default.aspx
+* **HTTP**: https://pruebas.azul.com.do/webservices/HTTP/Default.aspx
+* **JSON**: https://pruebas.azul.com.do/webservices/JSON/Default.aspx
+
+Debes aplicar el Content-Type de la llamada según el tipo que vayas a utilizar: 
+* SOAP "text/xml" 
+* JSON "application/json" 
+* HTTP Forms: "application/x-www-form-urlencoded"
+
+**Nota:** El desarrollo debe estar preparado para intentar por la URI del sitio alterno en caso de fallo de la URL principal.

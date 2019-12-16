@@ -61,5 +61,12 @@ Para la implementación de una comunicación segura con autenticación mutua, el
 | Locality Name*          |  Distrito Nacional           | 
 | Level Encryption*       |  4096 bits                   | 
 
-**Debes indicar la URL de tu negocio (según el ambiente que se trate). Los archivos CSR deben llegar con estas informaciones, los valores son fijos sin importar el país o provincia en que se encuentren.**
+\* Debes indicar la URL de tu negocio (según el ambiente que se trate).
 
+\** Los archivos CSR deben llegar con estas informaciones, los valores son fijos sin importar el país o provincia en que se encuentren.
+
+**Notas Importantes**
+
+* Los datos de pruebas y de producción nunca van a ser similares 
+* Los factores de autenticación de prueba y producción nunca van a ser Ios mismos 
+* Las URL de pruebas y Ias de producción no son las mismas

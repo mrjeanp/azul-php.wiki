@@ -58,30 +58,78 @@ Las especificaciones con las cuales debe ser remitido el archivo CSR correspondi
 **Notas Importantes**
 
 * Los datos de pruebas y de producción nunca van a ser similares 
-* Los factores de autenticación de prueba y producción nunca van a ser Ios mismos 
+* Los factores de autenticación de prueba y producción nunca van a ser los mismos 
 * Las URL de pruebas y Ias de producción no son las mismas
 
 ## Integración
-Este documento solo usa la integración con JSON. Para los demás, consulta el PDF original de AZUL.
+Este documento solo usa la integración con JSON. Para más información, consulta el PDF original de AZUL.
 
-### Producción
+#### Producción
 * **SOAP**: https://pagos.azul.com.do/webservices/SOAP/Default.aspx
 * **HTTP**: https://pagos.azul.com.do/webservices/HTTP/Default.aspx
 * **JSON**: https://pagos.azul.com.do/webservices/JSON/Default.aspx
 
-### Sitio Alterno
+#### Sitio Alterno
 * **SOAP**: https://contpagos.azul.com.do/webservices/SOAP/Default.aspx
 * **HTTP**: https://contpagos.azul.com.do/webservices/HTTP/Default.aspx
 * **JSON**: https://contpagos.azul.com.do/webservices/JSON/Default.aspx
 
-### Pruebas
+#### Pruebas
 * **SOAP**: https://pruebas.azul.com.do/webservices/SOAP/Default.aspx
 * **HTTP**: https://pruebas.azul.com.do/webservices/HTTP/Default.aspx
 * **JSON**: https://pruebas.azul.com.do/webservices/JSON/Default.aspx
 
 Debes aplicar el Content-Type de la llamada según el tipo que vayas a utilizar: 
-* **SOAP:** "text/xml" 
-* **JSON:** "application/json" 
-* **HTTP Forms:** "application/x-www-form-urlencoded"
+* **SOAP:** `text/xml` 
+* **JSON:** `application/json` 
+* **HTTP Forms:** `application/x-www-form-urlencoded`
 
 **Nota:** El desarrollo debe estar preparado para intentar por la URI del sitio alterno en caso de fallo de la URL principal.
+
+### Autentificación
+
+Los 3 tipos de servicios requieren ser provistos de dos valores de autenticación, los cuales serán entregados por AZUL durante el proceso de afiliación al servicio, el funcionamiento es similar al de un usuario/password. Debes incluir estos valores en los headers como `Auth1` y `Auth2` respectivamente.
+
+```
+POST /webservices/JSON/Default.aspx
+Content-Type: application/json
+Auth1: usuario
+Auth2: password
+```
+Los factores de autentificación para el ambiente de pruebas son diferentes a los que se les proveerá en el ambiente de producción.
+
+### Invocación
+
+Ejemplo de una llamada (Sale):
+```
+curl -X POST \
+  https://pruebas.azul.com.do/WebServices/JSON/Default.aspx \
+  -H 'Content-Type: application/json' \
+  -H 'Auth1: test' \
+  -H 'Auth2: test' \
+  --cert '/absolute/path/to/azul.crt' \
+  --key '/absolute/path/to/azul.key' \
+  -d '{
+    "Channel": "EC",
+    "Store": "1234567890",
+    "CardNumber": {{ValidCardNumber}},
+    "Expiration": {{ValidExpiration}},
+    "CVC": {{ValidCVC}},
+    "Amount": 650730,
+    "Itbis": 99264,
+    "PosInputMode": "E-Commerce",
+    "TrxType": "Sale",
+    "CurrencyPosCode": "$",
+    "Payments": "1",
+    "Plan": "0",
+    "AcquirerRefData": "1",
+    "RRN": null,
+    "CustomerServicePhone": "809-111-2222",
+    "OrderNumber": "",
+    "ECommerceUrl": "yourdomain.com",
+    "CustomOrderId": 1,
+    "DataVaultToken": "",
+    "ForceNo3DS": "1",
+    "SaveToDataVault": "0"
+}'
+```

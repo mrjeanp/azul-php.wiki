@@ -38,28 +38,28 @@ Para la implementación de una comunicación segura con autenticación mutua, el
 
 ### Producción
 
-| Campo                   |  Valor                       | 
-|-------------------------|------------------------------| 
-| Common Name*            |  URL del sitio web           | 
-| Organization Name*      |  Servicios Digitales Popular | 
-| Organization Unit Name* |  Produccion                  | 
-| Country Name*           |  DO                          | 
-| State or Province*      |  Santo Domingo               | 
-| Locality Name*          |  Distrito Nacional           | 
-| Level Encryption*       |  4096 bits                   | 
+| Campo                      | Valor                       |
+| -------------------------- | --------------------------- |
+| Common Name\*              | URL del sitio web           |
+| Organization Name\*\*      | Servicios Digitales Popular |
+| Organization Unit Name\*\* | Produccion                  |
+| Country Name\*\*           | DO                          |
+| State or Province\*\*      | Santo Domingo               |
+| Locality Name\*\*          | Distrito Nacional           |
+| Level Encryption\*\*       | 4096 bits                   | 
 
 
 ### Pruebas
 
-| Campo                   |  Valor                       | 
-|-------------------------|------------------------------| 
-| Common Name*            |  URL del sitio web           | 
-| Organization Name*      |  Servicios Digitales Popular | 
-| Organization Unit Name* |  Desarrollo                  | 
-| Country Name*           |  DO                          | 
-| State or Province*      |  Santo Domingo               | 
-| Locality Name*          |  Distrito Nacional           | 
-| Level Encryption*       |  4096 bits                   | 
+| Campo                      | Valor                       |
+| -------------------------- | --------------------------- |
+| Common Name\*              | URL del sitio web           |
+| Organization Name\*\*      | Servicios Digitales Popular |
+| Organization Unit Name\*\* | Desarrollo                  |
+| Country Name\*\*           | DO                          |
+| State or Province\*\*      | Santo Domingo               |
+| Locality Name\*\*          | Distrito Nacional           |
+| Level Encryption\*\*       | 4096 bits                   |
 
 \* Debes indicar la URL de tu negocio (según el ambiente que se trate).
 

@@ -62,6 +62,7 @@ Las especificaciones con las cuales debe ser remitido el archivo CSR correspondi
 * Las URL de pruebas y Ias de producción no son las mismas
 
 ## Integración
+Este documento solo usa la integración con JSON. Para los demás, consulta el PDF original de AZUL.
 
 ### Producción
 * **SOAP**: https://pagos.azul.com.do/webservices/SOAP/Default.aspx
@@ -79,8 +80,8 @@ Las especificaciones con las cuales debe ser remitido el archivo CSR correspondi
 * **JSON**: https://pruebas.azul.com.do/webservices/JSON/Default.aspx
 
 Debes aplicar el Content-Type de la llamada según el tipo que vayas a utilizar: 
-* SOAP "text/xml" 
-* JSON "application/json" 
-* HTTP Forms: "application/x-www-form-urlencoded"
+* **SOAP:** "text/xml" 
+* **JSON:** "application/json" 
+* **HTTP Forms:** "application/x-www-form-urlencoded"
 
 **Nota:** El desarrollo debe estar preparado para intentar por la URI del sitio alterno en caso de fallo de la URL principal.

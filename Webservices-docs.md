@@ -119,8 +119,7 @@ curl -X POST \
 }'
 ```
 
-### Campos de Petición
-Estos son los campos posibles para cada llamada a Webservices, aunque algunas requieren menos campos que otros.
+### Campos de requerimiento (referencia)
 
 | Nombre | Descripción |
 | ------ | ----------- |
@@ -146,8 +145,7 @@ Estos son los campos posibles para cada llamada a Webservices, aunque algunas re
 | **SaveToDataVault**      | Valores posibles 1 = si, 2 = no. Si se manda este valor en 1, SDP le devolvera el token generado en el campo DataVaultToken                                                                                                                                                                                                                          |
 | **ForceNo3DS**           | Valores posibles 0 =no, 1 = Si. Si se manda el valor en 0, el servicio 3D Secure hace el Challenge. Si envia el valor 1, no se realiza el Challenge.                                                                                                                                                                                                 |
 
-### Campos de respuesta
-Estos son los posibles campos que devuelve cada llamada a Webservices
+### Campos de respuesta (referencia)
 
 | Nombre  | Descripción  |
 | ------- | ------------ |

@@ -122,8 +122,8 @@ curl -X POST \
 ### Campos de Petición
 Estos son los campos posibles para cada llamada a Webservices, aunque algunas requieren menos campos que otros.
 
-| Nombre                 | Descripción                                                                                                                                                                                                                                                                                                                                          |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nombre | Descripción |
+| ------ | ----------- |
 | **Channel**              | Canal de pago. Este valor es proporcionado por AZUL junto a los datos de acceso a cada ambiente                                                                                                                                                                                                                                                      |
 | **Store**                | Identificador único del comercio (MID), proporcionado por AZUL                                                                                                                                                                                                                                                                                       |
 | **CardNumber**           | Número de tarieta. La longitud del campo se determina por la tarjeta, no se debe rellenar con ceros (O), espaclos, ni caracteres especiales                                                                                                                                                                                                          |
@@ -145,3 +145,21 @@ Estos son los campos posibles para cada llamada a Webservices, aunque algunas re
 | **DataVaultToken**       | Valor del token generado por SDP en caso de que se desee realizar una transacción con dicho token. Si se manda el valor de esto, no se deben enviar los valores de CardNumber, Expiration. El envio de CVC si es ecommerce puede ser o no mandatorio depende de 10 conversado con Negoclos SDP. Si es MOTO la transacción, no se deberia enviar CVC. |
 | **SaveToDataVault**      | Valores posibles 1 = si, 2 = no. Si se manda este valor en 1, SDP le devolvera el token generado en el campo DataVaultToken                                                                                                                                                                                                                          |
 | **ForceNo3DS**           | Valores posibles 0 =no, 1 = Si. Si se manda el valor en 0, el servicio 3D Secure hace el Challenge. Si envia el valor 1, no se realiza el Challenge.                                                                                                                                                                                                 |
+
+### Campos de respuesta
+Estos son los posibles campos que devuelve cada llamada a Webservices
+
+| Nombre  | Descripción  |
+| ------- | ------------ |
+| **AuthorizationCode**  | Cödigo de autorizaciön generado por el centroa utorizador para la transacciön. Sölo presente si la transacciön fue aprobada. ISOCode=ISO8583 y ResponseCode=0 |
+| **CustomOrderID** | Numero Identificador dada por el afiliado a la transacciön. Si no fue provisto en la transacciön, este campo viaia en blanco |                                   
+| **DateTime** | Fecha y hora de la transacciön. Formato YYYYMMDDHHMMSS | 
+| **ErrorDescription** | Descripciön del error. Valor sölo presente si la transacciön produio un error. En caso de no presentar error ese campo viaja en blanco |
+| **ISOCode**  | Cödigo ISO-8583 recibido de respuesta. |
+| **LotNumber** | Nümero de lote en que se registrö la transacciön |
+| **RRN** | Nümero de referencia (Reference Referral Number). |
+| **AzulOrderld** | # de orden SDP. Puede ser usado en vez del RNN para generar una devoluciön. Importante dar prioridad a este valor sobre el RNN. |
+| **ResponseCode** | Cödigo de respuesta. Puede contener uno de los siguientes valores: **Is08583** = la transacciön fue procesada. Se debe revisar el campo ISOCode para ver la respuesta de la transacciön **Error** = La transacciön no fue procesada. |
+| **ReponseMessage** | Mensaie de respuesta ISO-8583. Valor sölo presente si el ResponseCode = ISO8583 |
+| **Ticket**  | Nümero del ticket correspondiente a la transacciön  |
+| **CardNumber**   | Tarjeta usada para la transacciön, enmascarada (XXXXXX**\*\***XXXX)  |

@@ -20,3 +20,46 @@ Los Webservices AZUL están publicados en formato JSON, HTTPS Post Form y SOAP p
 * **JSON**: https://pruebas.azul.com.do/webservices/JSON/Default.aspx
 
 **Nota:** El desarrollo debe estar preparado para intentar por la URI del sitio alterno en caso de fallo de la URL principal.
+
+**Nota:** Para brindar la seguridad necesaria en la captura y envío de los datos hacia AZUL, el comercio deberá tener un tipo de autentificación para el formulario de tarjetas e implementar la conexión TLS 1.2.
+
+***
+
+Antes de empezar el proceso de integración/implementación, se debe establecer Una comunicación segura y confiable entre el site del afiliado y el site de la plataforma de pagos de AZUL; para lo cual debe de elegirse entre:
+
+* VPN Site-to-Site.
+* Autenticación Mutua con Certificados Digitales emitidos localmente por AZUL.
+
+Esta configuración debe realizarse tanto para el ambiente de pruebas como para el ambiente de producción; es un requisito para AZUL proveerles los factores de autenticación indicados en la secciön Autenticación Webservice.
+
+## Mutual Authentication (Autenticación mutua con Certificados Digitales)
+
+Para la implementación de una comunicación segura con autenticación mutua, el afiliado debe presentar un Client Certificate emitido por AZUL (no tiene costo). Las especificaciones con las cuales debe ser remitido el archivo CSR correspondiente son las siguientes:
+
+### Producción
+
+| Campo                   |  Valor                       | 
+|-------------------------|------------------------------| 
+| Common Name*            |  URL del sitio web           | 
+| Organization Name*      |  Servicios Digitales Popular | 
+| Organization Unit Name* |  Produccion                  | 
+| Country Name*           |  DO                          | 
+| State or Province*      |  Santo Domingo               | 
+| Locality Name*          |  Distrito Nacional           | 
+| Level Encryption*       |  4096 bits                   | 
+
+
+### Pruebas
+
+| Campo                   |  Valor                       | 
+|-------------------------|------------------------------| 
+| Common Name*            |  URL del sitio web           | 
+| Organization Name*      |  Servicios Digitales Popular | 
+| Organization Unit Name* |  Desarrollo                  | 
+| Country Name*           |  DO                          | 
+| State or Province*      |  Santo Domingo               | 
+| Locality Name*          |  Distrito Nacional           | 
+| Level Encryption*       |  4096 bits                   | 
+
+**Debes indicar la URL de tu negocio (según el ambiente que se trate). Los archivos CSR deben llegar con estas informaciones, los valores son fijos sin importar el país o provincia en que se encuentren.**
+

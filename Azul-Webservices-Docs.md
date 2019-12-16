@@ -1,22 +1,21 @@
 ## Resumen
 
-Webservices AZUL permite procesar transacciones con tarjetas VISA, MasterCard, American Express, Discover y Diners. La implementación de estos webservices es totalmente independiente de la plataforma tecnológica que tu empresa haya utiflzado en sus sistemas. El comercio afiliado puede desarrollar una aplicación en cualquier lenguaje de programación que soporte integración con webservices (ASP, .NET, PHP. Java, etc.). Es decir. que sin importar el tipo de servidores donde corro lo aplicación de tu empresa o el lenguaje de programación o las tecnologías que se utilizaron para desarrollar. los sistemas pueden ser integrados a la plataforma de pagos de AZUL a través del consumo de los Webservicz AZUL. Los AZUL están publicados en formato JSON, HTTPS Post Form y SOAP para la integración de tus aplicaciones con nuestra plataforma de pagos. Lo elección del formato a implementar depende del afiliado.
+Webservices AZUL permite procesar transacciones con tarjetas VISA, MasterCard, American Express, Discover y Diners. El comercio afiliado puede desarrollar una aplicación en cualquier lenguaje de programación que soporte llamadas HTTP. Los sistemas pueden ser integrados a la plataforma de pagos de AZUL a través del consumo de los Webservices. Webservices están publicados en formato JSON, HTTPS Post Form y SOAP.
 
 **Nota:** Para brindar la seguridad necesaria en la captura y envío de los datos hacia AZUL, el comercio deberá tener un tipo de autentificación para el formulario de tarjetas e implementar la conexión TLS 1.2.
 
 ***
 
-Antes de empezar el proceso de integración/implementación, se debe establecer Una comunicación segura entre el site del afiliado y el site de la plataforma de pagos de AZUL; para lo cual debe de elegirse entre:
+Antes de empezar el proceso de integración/implementación, se debe establecer una comunicación segura entre el site del afiliado y el site de la plataforma de pagos de AZUL, para lo cual debe de elegirse entre:
 
 * VPN Site-to-Site.
 * Autenticación Mutua con Certificados Digitales emitidos localmente por AZUL.
 
-Esta configuración debe realizarse tanto para el ambiente de pruebas como para el ambiente de producción; es un requisito para AZUL proveerles los factores de autenticación indicados en la secciön Autenticación Webservice.
+Esta configuración debe realizarse tanto para el ambiente de pruebas como para el ambiente de producción.
 
 ## Mutual Authentication (Autenticación mutua con Certificados Digitales)
 
 Para la implementación de una comunicación segura con autenticación mutua, el afiliado debe presentar un Client Certificate emitido por AZUL (no tiene costo).
-
 
 Para obtener el certificado digital primero debes generar un archivo CSR (Certificate Signing Request) y su llave (Key) de 4096 bits:
 

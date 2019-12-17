@@ -22,7 +22,7 @@ Para obtener el certificado digital primero debes generar un archivo CSR (Certif
 ```
 $ openssl req -new -newkey rsa:4096 -nodes -keyout your_domain.key -out your_domain.csr
 ```
-Envía este archivo CSR a tu representante de AZUL, este te enviará el certificado digital que usarás para hacer llamadas a HTTP a Webservices junto con el archivo .key que creaste.
+Envía este archivo CSR a tu representante de AZUL, este te enviará el certificado digital que usarás para hacer requerimientos HTTP a Webservices junto con el archivo .key que creaste.
 
 Las especificaciones con las cuales debe ser remitido el archivo CSR correspondiente son las siguientes:
 
@@ -64,16 +64,16 @@ Las especificaciones con las cuales debe ser remitido el archivo CSR correspondi
 Este documento solo usa la integración con JSON. Para más información, consulta el PDF original de AZUL.
 
 | Pruebas | Producción | Alternativa |
-| ------- | ---------  | ---- |
+| ------- | ---------  | ----------- |
 | https://pruebas.azul.com.do/webservices/JSON/Default.aspx | https://pagos.azul.com.do/webservices/JSON/Default.aspx | https://contpagos.azul.com.do/webservices/JSON/Default.aspx |
 
-Debes aplicar el header `Content-Type: application/json` al momento de hacer la llamada.
+Debes aplicar el header `Content-Type: application/json` al momento de hacer el requerimiento.
 
 **Nota:** El desarrollo debe estar preparado para intentar por la URI alternativa en caso de fallar la URL principal.
 
 ### Autentificación
 
-Cada llamada requiere de dos valores de autenticación `Auth1` y `Auth2`, los cuales serán entregados por AZUL durante el proceso de afiliación al servicio, el funcionamiento es similar al de un usuario/password. Debes incluir estos valores en los headers de la siguiente manera:
+Cada requerimiento requiere de dos valores de autenticación `Auth1` y `Auth2`, los cuales serán entregados por AZUL durante el proceso de afiliación al servicio, el funcionamiento es similar al de un usuario/password. Debes incluir estos valores en los headers de la siguiente manera:
 
 ```
 POST /webservices/JSON/Default.aspx
@@ -85,7 +85,7 @@ Los factores de autentificación para el ambiente de pruebas son diferentes a lo
 
 ### Invocación
 
-Ejemplo de una llamada (Sale):
+Ejemplo de un requerimiento (Sale):
 ```
 curl -X POST \
   https://pruebas.azul.com.do/WebServices/JSON/Default.aspx \
@@ -129,7 +129,7 @@ curl -X POST \
 | **Expiration**           | Fecha expiración/vencimiento de la tarieta Formato YYYYMM Ej: 201502                                                                                                                                                                                                                                                                                |
 | **CVC**                  | Código de seguridad de la tarieta (CVV2 0 CVC).                                                                                                                                                                                                                                                                                                      |
 | **PosInputMode**         | Modo de ingreso. Este valor es proporcionado por AZUL, junto a los datos de acceso a cada ambiente                                                                                                                                                                                                                                                   |
-| **TrxType**              | Sale \| Refund \| Hold \| Post \| CREATE \| DELETE                                                                                                                                                                                                                                                                                                                             |
+| **TrxType**              | Sale \| Refund \| Hold \| CREATE \| DELETE                                                                                                                                                                                                                                                                                                                             |
 | **Amount**               | Monto total de la transacción (Impuestos incluidos.) Se envia sin coma ni punto. los dos últimos digitos representan los decimales. Ei. 1000 equivale a 10.00 Ej: 1748321 equivale a 17,483.21                                                                                                                                                       |
 | **Itbis**                | Valor del ITBIS. Igual formato que el campo Amount Si Ia transacción o el negocio est6n exentos, se envia en cero o simplemente no incluir en la solicitud.                                                                                                                                                                                          |
 | **CurrencyPosCode**      | Moneda de Ia transacción Cada MID o tienda transacciona con una sola moneda. Este valor es proporcionado por AZUL, junto a los datos de acceso a cada ambiente                                                                                                                                                                                       |
@@ -153,7 +153,7 @@ curl -X POST \
 | **CustomOrderID** | Numero Identificador dada por el afiliado a la transacciön. Si no fue provisto en la transacciön, este campo viaia en blanco |                                   
 | **DateTime** | Fecha y hora de la transacciön. Formato YYYYMMDDHHMMSS | 
 | **ErrorDescription** | Descripciön del error. Valor sölo presente si la transacciön produio un error. En caso de no presentar error ese campo viaja en blanco |
-| **ISOCode**  | Cödigo ISO-8583 recibido de respuesta. |
+| **ISOCode**  | Código ISO-8583 recibido de respuesta. |
 | **LotNumber** | Nümero de lote en que se registrö la transacciön |
 | **RRN** | Nümero de referencia (Reference Referral Number). |
 | **AzulOrderld** | # de orden SDP. Puede ser usado en vez del RNN para generar una devoluciön. Importante dar prioridad a este valor sobre el RNN. |
@@ -161,3 +161,17 @@ curl -X POST \
 | **ReponseMessage** | Mensaie de respuesta ISO-8583. Valor sölo presente si el ResponseCode = ISO8583 |
 | **Ticket**  | Nümero del ticket correspondiente a la transacciön  |
 | **CardNumber**   | Tarjeta usada para la transacciön, enmascarada (XXXXXX**\*\***XXXX)  |
+
+### Tipos de requerimiento (referencia)
+Los tipos de requerimientos que puedes hacer en Azul Webservices son: 
+
+* **Sale**
+* **Refund**
+* **Hold**
+* **Post**
+* **Verify**
+* **Create token**
+* **Delete token** 
+* **3DS Challenge** 
+
+Consulta esta [documentación](https://documenter.getpostman.com/view/4535087/SWEB3c39?version=latest) para conocer cada uno.
